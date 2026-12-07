@@ -1,0 +1,47 @@
+# RETAIL DEMAND FORECASTING WİTH lightGBM (PERAKENDE TALEP TAHMİNİ)
+
+Bu proje, perakende sektöründe (mağaza/e-ticaret) geçmiş satış verilerini kullanarak
+gelecekteki ürün taleplerini tahmin eden uçtan uca bir Makine Öğrenmesi projesidir.
+
+## Projede Neler Yapıldı?
+
+1. Veri Temizleme & Hazırlık
+-Zaman serisindeki eksik tarihler tespit edilerek satışlar 0 olarak dolduruldu.
+-Fiyat sütunundaki eksiklikler giderildi.
+-Metin tabanlı kimlikler (store_id, item_id) kategori tipine dönüştürüldü.
+-Aykırı değerler WINSORIZATION yöntemi ile baskılandı.
+
+2. Öznitelik Mühendisliği (Feature Engineering)
+-Tarih sütunundan yıl, ay, gün ve haftanın günü özellikleri türetildi.
+-Modelin geçmiş trendleri öğrenebilmesi için gecikmeli değişkenler (sales_lag_1, sales_lag_7
+sales_lag_30) ve hareketli ortalamalar (sales_roll_mean_7) eklendi.
+
+3. Model Eğitimi & Değerlendirme
+-Ağaç tabanlı LightGBM Regressor algoritması kullanılarak model eğitildi.
+-Test seti üzerindeki başarı Ortalama Mutlak Hata (MAE) metriği ile ölçüldü.
+
+4. Gelecek 1 AY için Talep Tahmini (Recursive Forcasting)
+-Zincirleme simulasyon yöntemiyle gelecek 30 gün için talep tahminleri üretildi.
+
+## PROJE GÖRSELLERİ
+
+### Model Öznitelik Önem Düzeyi (Feature Importance)
+![Öznitelik Önem Düzeyi](feature_importance.png)
+
+### Satış Trendi ve Gelecek Tahmini
+![Satış Trendi](sales_trend.png)
+
+### Aykırı Değer Analizi (Boxplot)
+![Aykırı Değer Analizi](outlier_analysis.png)
+
+## Kullanılan Araçlar
+- Python
+- Pandas, Numpy
+- Scikit-Learn
+- LightGBM
+- Matplotlib
+
+
+
+
+
